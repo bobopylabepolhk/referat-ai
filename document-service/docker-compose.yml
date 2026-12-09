@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-referat}
+      POSTGRES_USER: ${POSTGRES_USER:-referat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-referat}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-referat} -d ${POSTGRES_DB:-referat}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  document-service:
+    build:
+      context: ..
+      dockerfile: document-service/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${DOCUMENT_SERVICE_PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:-referat}:${POSTGRES_PASSWORD:-referat}@postgres:5432/${POSTGRES_DB:-referat}
+      RENDER_AUTH_MODE: ${RENDER_AUTH_MODE:-off}
+      ARTIFACT_STORAGE_DIR: /var/lib/referat/artifacts
+      TEX_ENGINE: ${TEX_ENGINE:-pdflatex}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - doc_artifacts:/var/lib/referat/artifacts
+
+volumes:
+  pg_data:
+  doc_artifacts:
+    name: ${REFERAT_ARTIFACTS_VOLUME:-referat_artifacts}

@@ -1,0 +1,33 @@
+{
+  "name": "@referat-ai/referat-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Semantic context, source management, governance, and Remote MCP server for Referat AI",
+  "license": "ISC",
+  "scripts": {
+    "start": "node --experimental-strip-types src/index.ts",
+    "dev": "node --experimental-strip-types --watch src/index.ts",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:e2e": "vitest run tests/e2e",
+    "test:evals": "vitest run tests/evals"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@referat-ai/document-model": "file:../tex-editor/packages/document-model",
+    "express": "^5.3.0",
+    "pg": "^8.13.1",
+    "pg-boss": "^10.1.5",
+    "pino": "^9.6.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.11.10",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

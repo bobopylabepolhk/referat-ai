@@ -1,0 +1,67 @@
+services:
+  source-ingest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    ports:
+      - "${SOURCE_INGEST_PORT:-8001}:8001"
+    environment:
+      PORT: 8001
+      HOST: 0.0.0.0
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      ARTIFACT_STORAGE_DIR: /var/lib/referat/artifacts
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-intfloat/multilingual-e5-small}
+      EMBEDDING_DEVICE: ${EMBEDDING_DEVICE:-cpu}
+      CHUNK_MAX_TOKENS: ${CHUNK_MAX_TOKENS:-450}
+      OCR_DEFAULT_MODE: ${OCR_DEFAULT_MODE:-auto}
+      OCR_LOW_TEXT_THRESHOLD: ${OCR_LOW_TEXT_THRESHOLD:-40}
+      OCR_LANGUAGES: ${OCR_LANGUAGES:-ru,en}
+      ENABLE_CROSSREF_LOOKUP: ${ENABLE_CROSSREF_LOOKUP:-true}
+      CROSSREF_TIMEOUT_SECONDS: ${CROSSREF_TIMEOUT_SECONDS:-5.0}
+      CROSSREF_MAILTO: ${CROSSREF_MAILTO:-}
+      PRELOAD_MODELS: ${PRELOAD_MODELS:-true}
+      QUOTE_FUZZY_THRESHOLD: ${QUOTE_FUZZY_THRESHOLD:-0.85}
+      MALLOC_ARENA_MAX: ${MALLOC_ARENA_MAX:-2}
+      OMP_NUM_THREADS: ${OMP_NUM_THREADS:-2}
+      MKL_NUM_THREADS: ${MKL_NUM_THREADS:-2}
+      OPENBLAS_NUM_THREADS: ${OPENBLAS_NUM_THREADS:-2}
+    volumes:
+      - source_artifacts:/var/lib/referat/artifacts
+      - model_cache:/var/cache/referat-models
+      - ./src:/app/src:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: test
+    depends_on:
+      source-ingest:
+        condition: service_healthy
+    environment:
+      ARTIFACT_STORAGE_DIR: /var/lib/referat/artifacts
+      SOURCE_INGEST_URL: http://source-ingest:8001
+      PYTEST_ADDOPTS: "-o cache_dir=/tmp/pytest_cache"
+      RUFF_CACHE_DIR: /tmp/ruff_cache
+      HF_HOME: /var/cache/referat-models/huggingface
+      EASYOCR_MODULE_PATH: /var/cache/referat-models/easyocr
+      TORCH_HOME: /var/cache/referat-models/torch
+    volumes:
+      - ./src:/app/src:ro
+      - ./tests:/app/tests:ro
+      - source_artifacts:/var/lib/referat/artifacts
+      - model_cache:/var/cache/referat-models
+
+volumes:
+  source_artifacts:
+    name: ${REFERAT_ARTIFACTS_VOLUME:-referat_artifacts}
+  model_cache:

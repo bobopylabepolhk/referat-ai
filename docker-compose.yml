@@ -1,0 +1,47 @@
+name: referat-ai
+
+include:
+  - path: ./document-service/docker-compose.yml
+    project_directory: ./document-service
+  - path: ./source-ingest/docker-compose.yml
+    project_directory: ./source-ingest
+
+services:
+  referat-core:
+    build:
+      context: .
+      dockerfile: referat-core/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      document-service:
+        condition: service_started
+      source-ingest:
+        condition: service_healthy
+    ports:
+      - "${REFERAT_CORE_PORT:-3100}:3100"
+    environment:
+      PORT: 3100
+      DATABASE_URL: postgres://${POSTGRES_USER:-referat}:${POSTGRES_PASSWORD:-referat}@postgres:5432/${POSTGRES_DB:-referat}
+      DOCUMENT_SERVICE_URL: http://document-service:3000
+      SOURCE_INGEST_URL: http://source-ingest:8001
+      LANGUAGETOOL_URL: ${LANGUAGETOOL_URL:-}
+      ARTIFACT_STORAGE_DIR: /var/lib/referat/artifacts
+      SKILLS_DIR: /app/skills
+      SECRET_HMAC_KEY: ${SECRET_HMAC_KEY:-referat-dev-secret-change-in-production}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - core_artifacts:/var/lib/referat/artifacts
+
+  languagetool:
+    image: erikvl87/languagetool
+    profiles: ["grammar"]
+    ports:
+      - "${LANGUAGETOOL_PORT:-8010}:8010"
+    environment:
+      Java_Xms: 512m
+      Java_Xmx: 1g
+
+volumes:
+  core_artifacts:
+    name: ${REFERAT_ARTIFACTS_VOLUME:-referat_artifacts}
