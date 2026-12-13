@@ -1,0 +1,375 @@
+@use '../styles/tokens' as *;
+
+.sectionTitle {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: $text-primary;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.helpText {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: $text-muted;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.fieldLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: $text-secondary;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.requiredMark {
+  color: $danger;
+  font-weight: 700;
+}
+
+.textInput,
+.selectInput,
+.textareaInput {
+  width: 100%;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 13px;
+  color: $text-primary;
+  background-color: $bg-surface;
+  border: 1px solid $border-strong;
+  border-radius: $radius-sm;
+
+  &:focus {
+    outline: 2px solid $accent;
+    outline-offset: 1px;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: $danger;
+    background-color: $danger-soft;
+  }
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+.outlineList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  :global(.dragging) {
+    opacity: 0.45;
+  }
+
+  :global(.drag-over) {
+    border-color: $accent;
+    background-color: $accent-soft;
+  }
+
+  :global(.drop-before)::before,
+  :global(.drop-after)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: $accent;
+    pointer-events: none;
+  }
+
+  :global(.drop-before)::before {
+    top: -4px;
+  }
+
+  :global(.drop-after)::after {
+    bottom: -4px;
+  }
+}
+
+.outlineItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  background-color: $bg-subtle;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.dragHandle {
+  color: $text-muted;
+  font-size: 13px;
+  letter-spacing: -1px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.outlineLevel2 {
+  margin-left: 14px;
+}
+
+.outlineLevel3 {
+  margin-left: 28px;
+}
+
+.outlineNavBtn {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  color: $text-primary;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover {
+    color: $accent;
+    text-decoration: underline;
+  }
+}
+
+.outlineActions {
+  display: inline-flex;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.miniBtn {
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  color: $text-primary;
+  background-color: $bg-surface;
+  border: 1px solid $border-strong;
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: $bg-muted;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.miniBtnDanger {
+  color: $danger;
+  border-color: #fca5a5;
+  background-color: $danger-soft;
+}
+
+.card {
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: $bg-subtle;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+}
+
+.cardError {
+  border-color: #fca5a5;
+  background-color: $danger-soft;
+}
+
+.cardWarning {
+  border-color: #fcd34d;
+  background-color: $warning-soft;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: $radius-sm;
+}
+
+.badgeError {
+  color: #ffffff;
+  background-color: $danger;
+}
+
+.badgeWarning {
+  color: #78350f;
+  background-color: #fde68a;
+}
+
+.badgeAck {
+  color: $success;
+  background-color: $success-soft;
+  border: 1px solid #bbf7d0;
+}
+
+.ruleMeta {
+  margin-top: 6px;
+  font-size: 11px;
+  color: $text-secondary;
+}
+
+.cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.modalDialog {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background-color: $bg-surface;
+  color: $text-primary;
+  border-radius: $radius-lg;
+  border: 1px solid $border-color;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  padding: 18px 20px;
+  font-family: $font-sans;
+}
+
+.modalWide {
+  max-width: 860px;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+
+  h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btnPrimary {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: $accent;
+  border: 1px solid $accent;
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btnSecondary {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  color: $text-primary;
+  background-color: $bg-surface;
+  border: 1px solid $border-strong;
+  border-radius: $radius-sm;
+  cursor: pointer;
+}
+
+.katexPreviewBox {
+  margin-top: 8px;
+  padding: 12px;
+  min-height: 48px;
+  background-color: $bg-subtle;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  text-align: center;
+}
+
+.diffTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-top: 10px;
+
+  th,
+  td {
+    border: 1px solid $border-color;
+    padding: 6px 8px;
+    text-align: left;
+  }
+
+  th {
+    background-color: $bg-muted;
+  }
+}
+
+.codeBlock {
+  margin: 8px 0;
+  padding: 8px 10px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: 12px;
+  overflow-x: auto;
+}
+
+.pdfFrame {
+  width: 100%;
+  height: 62vh;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  background-color: #e2e8f0;
+}

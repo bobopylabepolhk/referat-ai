@@ -1,0 +1,25 @@
+.standaloneShell {
+  min-height: 100vh;
+  margin: 0;
+  padding: 12px;
+  background-color: #e9eef5;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+.standaloneHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 8px 14px;
+  background: #ffffff;
+  border: 1px solid #d7dee8;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.standaloneMount {
+  height: calc(100vh - 82px);
+}

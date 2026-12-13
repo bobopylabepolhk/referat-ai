@@ -1,0 +1,55 @@
+@use '../styles/tokens' as *;
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  background-color: $bg-subtle;
+  border-bottom: 1px solid $border-color;
+}
+
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-right: 8px;
+  margin-right: 4px;
+  border-right: 1px solid $border-color;
+
+  &:last-child {
+    border-right: none;
+    padding-right: 0;
+    margin-right: 0;
+  }
+}
+
+.toolBtn {
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  color: $text-primary;
+  background-color: $bg-surface;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: $bg-muted;
+    border-color: $border-strong;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.toolBtnActive {
+  background-color: $accent-soft;
+  border-color: $accent;
+  color: $accent-hover;
+  font-weight: 600;
+}

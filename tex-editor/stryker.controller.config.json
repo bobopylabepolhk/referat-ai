@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "vitest": {
+    "configFile": "vitest.config.ts"
+  },
+  "coverageAnalysis": "perTest",
+  "ignoreStatic": true,
+  "concurrency": 6,
+  "mutate": ["src/editor/controller.ts"],
+  "mutator": {
+    "excludedMutations": ["StringLiteral"]
+  },
+  "reporters": ["clear-text", "progress", "html", "json"],
+  "htmlReporter": {
+    "fileName": "reports/mutation/controller.html"
+  },
+  "jsonReporter": {
+    "fileName": "reports/mutation/controller.json"
+  },
+  "incremental": true,
+  "incrementalFile": "reports/stryker-controller-incremental.json",
+  "thresholds": {
+    "high": 75,
+    "low": 60,
+    "break": 60
+  },
+  "timeoutMS": 15000,
+  "timeoutFactor": 2.5
+}
